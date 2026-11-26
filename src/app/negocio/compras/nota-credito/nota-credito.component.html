@@ -1,5 +1,7 @@
 <div>
-    <button class="enviar " mat-raised-button (click)="guardarCambios()" color="primary" dkFocusInitial ><i class="material-icons">save</i> Guardar Cambios</button>
+    <button class="enviar " mat-raised-button (click)="guardarCambios()" color="primary" dkFocusInitial
+    [disabled]="!activaBoton"
+    ><i class="material-icons">save</i> Guardar Cambios</button>
     <button class="close" mat-button mat-dialog-title (click)="cancelar()">x</button>
       <form #formGeneral="ngForm">
         <div mat-dialog-content>
@@ -18,7 +20,7 @@
                 <mat-label>Factura a aplicar</mat-label>
                 <mat-select name="tipoDoc" [(ngModel)]="data.id_compra" required>
                   <mat-option value="">Seleccionar</mat-option>
-                  <mat-option  *ngFor="let fact of facturasProveedor" [value]="fact.id">
+                  <mat-option  *ngFor="let fact of facturasProveedor" [value]="fact.id"  (click)="seleccionaFactura(fact)" >
                     {{fact.serie_documento}}-{{fact.nro_documento}} (S/ {{fact.valor_total}})
                   </mat-option>
                </mat-select>

@@ -42,7 +42,8 @@
        <div class="resultado">
        <ul class="flex-container" *ngIf="!loading">
       <li class="flex-item" (click)="enviarProducto(item.id,item.codigo,item.nombre,1,item.precio,item.precio_compra)" *ngFor="let item of dataSource; let i=index"
-       style="cursor: pointer;background-image: url(https://lh-cjm.com/erp-api/upload/{{item.imagen}});background-size: 90%;background-repeat: no-repeat;">
+      [style.background-image]="'url(' + Global.BASE_IMAGENES +  item.imagen +')'"
+       style="cursor: pointer;background-size: 90%;background-repeat: no-repeat;">
         <div class="precio"><div class="texto">S/ {{item.precio}}</div></div>
        <div class="titulo">{{item.nombre}}</div>
        </li>

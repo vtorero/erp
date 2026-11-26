@@ -8,10 +8,9 @@ import { ModCantidadComponent } from 'app/dialog/mod-cantidad/mod-cantidad.compo
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { DetaPagos } from '../../../modelos/detapagos';
 import { PagoPendienteComponent } from 'app/dialog/pago-pendiente/pago-pendiente.component';
-import { Compra } from '../../../modelos/compra';
 import { lastValueFrom } from 'rxjs';
 import { Notacredito } from 'app/modelos/notacredito';
-import { cloudfunctions } from 'googleapis/build/src/apis/cloudfunctions';
+
 
 @Component({
   selector: 'app-nota-credito',
@@ -30,6 +29,7 @@ export class NotaCreditoComponent implements OnInit {
   sucursales:any;
   devolucion:any=0;
   facturasProveedor:any;
+  activaBoton:boolean=false;
   constructor(
     public dialog: MatDialog,
     private api:ApiService,
@@ -61,7 +61,6 @@ export class NotaCreditoComponent implements OnInit {
     //this.cargaSucursales();
     await this.getDataProveedor(this.data.id_proveedor);
     this.api.facturasProveedor(this.data.id_proveedor).subscribe((data)=>{
-    console.log("facturas proveedor",data);
     this.facturasProveedor=data;
     })
 
@@ -77,6 +76,17 @@ export class NotaCreditoComponent implements OnInit {
     }
     //this.cargando=false;
   }
+
+  seleccionaFactura(value:any){
+    if(this.dataNota.valor_total===value.valor_total){
+    this.activaBoton=true;
+    }else{
+      alert('El monto de la factura no coincide con la nota de crédito')
+      this.activaBoton=false;
+    }
+    console.log(value.valor_total)
+    console.log()
+      }
 
   guardarCambios(){
     this.api.enviaNotaCredito(this.data).subscribe(datos=>{

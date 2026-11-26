@@ -12,6 +12,7 @@ import { RegistroVentaComponent } from '../../dialog/registro-venta/registro-ven
 import { Router } from '@angular/router';
 import { ModDespachoComponent } from '../../dialog/mod-despacho/mod-despacho.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { Global } from 'app/global';
 
 import {  debounceTime,  distinctUntilChanged,  switchMap,  catchError,  finalize} from 'rxjs/operators';
 import { Subject,of } from 'rxjs';
@@ -41,7 +42,7 @@ interface Elemento {
 
 
 export class VentasComponent implements OnInit {
-
+  Global = Global;
   private buscarSubject = new Subject<string>();
 
   dataSource: any[] = [];

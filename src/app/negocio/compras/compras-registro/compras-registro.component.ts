@@ -11,6 +11,7 @@ import { SelecTerminalComponent } from '../../../dialog/selec-terminal/selec-ter
 import { RegistroCompraComponent } from '../../../dialog/registro-compra/registro-compra.component';
 import { ModDespachoComponent } from 'app/dialog/mod-despacho/mod-despacho.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { Global } from 'app/global';
 
 
 
@@ -37,6 +38,7 @@ interface Elemento {
 
 
 export class ComprasRegistroComponent implements OnInit {
+  Global = Global;
   selectedRowIndex:any;
   usuario:string;
 currentName:string;

@@ -322,7 +322,8 @@ consultar(){
       });
 
      dialog.afterClosed().subscribe(ux => {
-      console.log(ux);
+      //console.log(ux);
+      this.renderDataTable()
      // this.facturar(ux);
      });
 
