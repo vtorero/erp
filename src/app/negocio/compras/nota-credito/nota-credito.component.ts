@@ -78,11 +78,11 @@ export class NotaCreditoComponent implements OnInit {
   }
 
   seleccionaFactura(value:any){
-    if(this.dataNota.valor_total===value.valor_total){
-    this.activaBoton=true;
+    if(Number(this.dataNota.valor_total) > Number(value.valor_total)){
+    alert(`La Nota de S/ ${this.dataNota.valor_total} es mayor que la factura S/ ${value.valor_total}`)
+    this.activaBoton=false;
     }else{
-      alert('El monto de la factura no coincide con la nota de crédito')
-      this.activaBoton=false;
+      this.activaBoton=true;
     }
     console.log(value.valor_total)
     console.log()
